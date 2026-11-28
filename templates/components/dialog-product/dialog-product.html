@@ -1,0 +1,61 @@
+<!-- Modificar titulo aqui -->
+<h2 mat-dialog-title>New Product</h2>
+<mat-dialog-content class="form-content">
+
+    <div class="mb-1">
+        <label class="form-label"> Code:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <input matInput autocomplete="off" />
+        </mat-form-field>
+    </div>
+    <div class="mb-1">
+        <label class="form-label">Name:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <input type="email" matInput autocomplete="off" />
+        </mat-form-field>
+    </div>
+    <div class="mb-1">
+        <label class="form-label">Category:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <mat-select>
+                <mat-option value="0" disabled="">Select option</mat-option>
+                <!-- Mostrar las categorias debajo -->
+            </mat-select>
+        </mat-form-field>
+    </div>
+    <div class="mb-1">
+        <label class="form-label">Stock:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <input type="number" matInput autocomplete="off" />
+        </mat-form-field>
+    </div>
+    <div class="mb-1">
+        <label class="form-label">Price:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <input type="number" matInput autocomplete="off" />
+        </mat-form-field>
+    </div>
+    <div class="mb-1">
+        <label class="form-label">Image:</label>
+		 <!-- Agregar el metodo change -->
+        <input #fileInput type="file" accept="image/*" hidden>
+        <button matButton type="button" class="w-100 btn-dark" (click)="fileInput.click()">
+            <mat-icon>upload</mat-icon>
+			<!-- Agregar logica para nombre de imagen -->
+            Select Image
+        </button>
+    </div>
+
+
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton mat-dialog-close class="btn-secondary">Cancel</button>
+    <!-- Agregar evento click -->
+    <!-- Agregar disabled si formulario no es valido -->
+    <button matButton class="btn-primary">Save</button>
+</mat-dialog-actions>

@@ -1,0 +1,167 @@
+<div class="container-fluid">
+    <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+        <h2>New Sale</h2>
+        <!-- Agregar evento click y logica disabled -->
+        <button matButton type="button" class="btn-primary">
+            <mat-icon>save</mat-icon>
+            Save Sale
+        </button>
+    </div>
+
+    <div class="row">
+
+        <!-- Products card -->
+        <div class="col-12 col-lg-8 mb-4">
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Products</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+                    <div class="form-group">
+                        <label class="form-label">
+                            Search product:
+                        </label>
+
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-icon matPrefix>search</mat-icon>
+                            <!-- Agregar [value] y (input) -->
+                            <input #refInputSearch matInput placeholder="Enter product name" [matAutocomplete]="productAutocomplete" />
+
+                            <!-- Agregar evento optionSelected -->
+                            <mat-autocomplete #productAutocomplete="matAutocomplete">
+							<!-- Agregar condicional mienstras espera -->
+							 <mat-option disabled>Searching...</mat-option>
+
+                                <!-- Mostrar resultados -->
+                                @for (product of [{}]; track $index) {
+								<!--Agregar [value]-->
+                                <mat-option >
+									<!-- Agregar src -->
+                                    <img alt="" class="option-img" >
+									<!-- Mostrar propiedades -->
+                                    <span></span> |
+                                    <span>Code: </span>
+                                </mat-option>
+                                }
+
+                                <!-- Agregar condicional si no hay resultados -->
+                                <mat-option disabled>No products found</mat-option>
+                            </mat-autocomplete>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="table-container">
+                        <!-- Agregar origen de datos propiedad mat-table y [dataSource]-->
+                        <table>
+
+                            <ng-container matColumnDef="product">
+                                <th mat-header-cell *matHeaderCellDef>Product</th>
+                                <td mat-cell *matCellDef="let item">
+                                    <!-- Mostrar propiedad -->
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="quantity">
+                                <th mat-header-cell *matHeaderCellDef>Quantity</th>
+                                <td mat-cell *matCellDef="let item">
+                                    <mat-form-field appearance="outline" class="quantity-input hide-hint">
+                                        <!-- Agregar [value] y (change) -->
+                                        <input matInput type="number" min="1" />
+                                    </mat-form-field>
+
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="price">
+                                <th mat-header-cell *matHeaderCellDef>Price</th>
+                                <!-- Mostrar propiedad -->
+                                <td mat-cell *matCellDef="let item">
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="total">
+                                <th mat-header-cell *matHeaderCellDef>Total</th>
+                                <!-- Mostrar propiedad -->
+                                <td mat-cell *matCellDef="let item">
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="actions">
+                                <th mat-header-cell *matHeaderCellDef></th>
+                                <td mat-cell *matCellDef="let item">
+                                    <!-- Agregar evento click -->
+                                    <button mat-icon-button type="button" class="delete-button">
+                                        <mat-icon fontIcon="delete_outline"></mat-icon>
+                                    </button>
+                                </td>
+                            </ng-container>
+                            <!-- Agregar displayedColumns  -->
+                            <tr mat-header-row *matHeaderRowDef=""></tr>
+                            <!-- Agregar displayedColumns  -->
+                            <tr mat-row *matRowDef="let row; columns: "></tr>
+                        </table>
+                        <!-- Agregar condicional si no existe productos -->
+                        @if (0 === 0) {
+                        <div class="empty-state">
+                            <mat-icon>shopping_cart</mat-icon>
+                            <p>No products added yet.</p>
+                            <span>Search for a product to add it to this sale.</span>
+                        </div>
+                        }
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <!-- Summary card -->
+        <div class="col-12 col-lg-4 mb-4">
+            <mat-card class="sale-card summary-card">
+                <mat-card-header>
+                    <mat-card-title>Summary</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+                    <div class="form-group mb-3">
+                        <label class="form-label" >
+                            Payment Method
+                        </label>
+
+                        <mat-form-field appearance="outline" class="w-100">
+                           <!-- Agregar [value] y (valueChange) con la referencia -->
+                            <mat-select #refPaymentMethod>
+                                <mat-option value="Cash">Cash</mat-option>
+                                <mat-option value="Card">Card</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <hr>
+                    <!-- <mat-divider></mat-divider> -->
+
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <!-- Mostrar valor -->
+                            <span></span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Tax (18%)</span>
+                            <!-- Mostrar valor -->
+                            <span></span>
+                        </div>
+                    </div>
+                    <hr>
+                    <!-- <mat-divider></mat-divider> -->
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <!-- Mostrar valor -->
+                        <span></span>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+    </div>
+</div>

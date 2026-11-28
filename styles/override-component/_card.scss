@@ -1,0 +1,23 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+@use "../custom/variables" as *;
+
+html {
+    .mat-mdc-card {
+        background-color: var(--app-surface);
+        box-shadow: var(--app-shadow);
+        padding: 1rem;
+
+        .mat-mdc-card-header {
+            padding: 1.25rem 1.25rem 0.75rem;
+        }
+
+        // mat-card-content {
+        //     padding: 1.25rem;
+        // }
+
+        mat-card-header {
+            padding: 1.25rem;
+        }
+    }
+}

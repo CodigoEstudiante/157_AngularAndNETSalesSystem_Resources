@@ -1,0 +1,59 @@
+<mat-toolbar class="app-navbar">
+    <div class="navbar-start">
+        <a class="app-brand" routerLink="/dashboard">
+            <mat-icon>store</mat-icon>
+            <span>My store</span>
+        </a>
+        <!-- Agregar evento (click) -->
+        <button mat-icon-button type="button" class="toggle-button">
+            <mat-icon>menu</mat-icon>
+        </button>
+    </div>
+
+    <span class="navbar-spacer"></span>
+
+    <div class="navbar-end">
+        <mat-icon class="role-icon">account_circle</mat-icon>
+        <span class="user-role"><!--Mostrar usuario rol--></span>
+    </div>
+</mat-toolbar>
+
+<mat-sidenav-container class="app-sidenav-container" [hasBackdrop]="isMobile">
+    <mat-sidenav #sidenav id="app-sidebar" class="app-sidebar" [mode]="isMobile ? 'over' : 'side'"
+        [opened]="isSidebarOpen" (openedChange)="isSidebarOpen = $event" [fixedInViewport]="isMobile"
+        [fixedTopGap]="isMobile ? 60 : 64" [fixedBottomGap]="0" [disableClose]="!isMobile" animationDuration="0ms">
+        <div class="sidebar-inner">
+            <nav class="sidebar-navigation">
+
+                <!-- Mostrar los menus del usuario con @for -->
+
+                <!-- Agregar [routerLink] [routerLinkActiveOptions] (click) -->
+                <a class="sidebar-link" routerLinkActive="sidebar-link-active">
+                    <mat-icon> <!-- icono del menu --> </mat-icon>
+                    <span><!-- nombre del menu --></span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <mat-icon>account_circle</mat-icon>
+                    <span class="sidebar-email">
+                        <!-- mostrar correo usuario -->
+                    </span>
+                </div>
+                <!-- agregar evento (click) -->
+                <button mat-button type="button" class="sidebar-logout">
+                    <mat-icon>logout</mat-icon>
+                    <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="app-content">
+        <main class="page-content">
+            <router-outlet></router-outlet>
+        </main>
+    </mat-sidenav-content>
+</mat-sidenav-container>

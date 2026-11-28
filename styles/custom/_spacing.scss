@@ -1,0 +1,78 @@
+@use 'variables' as *;
+
+
+// ========================================
+// Margin / Padding
+// ========================================
+
+@each $name, $value in $spacers {
+
+    // ======================================
+    // Margin
+    // ======================================
+
+    .m-#{$name} {
+        margin: $value !important;
+    }
+
+    .mt-#{$name} {
+        margin-top: $value !important;
+    }
+
+    .mb-#{$name} {
+        margin-bottom: $value !important;
+    }
+
+    .ms-#{$name} {
+        margin-left: $value !important;
+    }
+
+    .me-#{$name} {
+        margin-right: $value !important;
+    }
+
+    .mx-#{$name} {
+        margin-left: $value !important;
+        margin-right: $value !important;
+    }
+
+    .my-#{$name} {
+        margin-top: $value !important;
+        margin-bottom: $value !important;
+    }
+
+
+    // ======================================
+    // Padding
+    // ======================================
+
+    .p-#{$name} {
+        padding: $value !important;
+    }
+
+    .pt-#{$name} {
+        padding-top: $value !important;
+    }
+
+    .pb-#{$name} {
+        padding-bottom: $value !important;
+    }
+
+    .ps-#{$name} {
+        padding-left: $value !important;
+    }
+
+    .pe-#{$name} {
+        padding-right: $value !important;
+    }
+
+    .px-#{$name} {
+        padding-left: $value !important;
+        padding-right: $value !important;
+    }
+
+    .py-#{$name} {
+        padding-top: $value !important;
+        padding-bottom: $value !important;
+    }
+}

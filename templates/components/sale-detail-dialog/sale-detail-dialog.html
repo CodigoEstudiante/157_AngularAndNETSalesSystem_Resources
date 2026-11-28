@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>Sale Details - 
+
+    <!-- Mostrar numero de venta -->
+</h2>
+
+<mat-dialog-content>
+    <p><strong>Date:</strong> 
+       <!-- Mostrar fecha -->
+    </p>
+    <p><strong>Create by:</strong> 
+        <!-- Mostrar usuario -->
+    </p>
+    <p><strong>Payment Method:</strong> 
+        <!-- Mostrar metodo de pago -->
+    </p>
+
+    <hr>
+
+    <h3>Products</h3>
+
+    <table class="w-100">
+        <thead>
+            <tr>
+                <th align="left">Product</th>
+                <th align="right">Quantity</th>
+                <th align="right">Price</th>
+                <th align="right">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Mostrar los productos -->
+            <tr>
+                <td align="left">product</td>
+                <td align="right">quantity</td>
+                <td align="right">$ price</td>
+                <td align="right">$ total</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr />
+
+    <!-- Mostrar resumen -->
+    <p>Subtotal: subtotal </p>
+    <p>Tax (18%): tax</p>
+    <h3>Total: total </h3>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close type="button" class="btn-secondary">Close</button>
+</mat-dialog-actions>

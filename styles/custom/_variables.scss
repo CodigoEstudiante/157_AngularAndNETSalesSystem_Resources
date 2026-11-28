@@ -1,0 +1,65 @@
+// ========================================
+// Spacing
+// ========================================
+
+$spacer: 1rem;
+
+$spacers: (
+    0: 0,
+    1: $spacer * 0.25,
+    2: $spacer * 0.5,
+    3: $spacer,
+    4: $spacer * 1.5,
+    5: $spacer * 3
+);
+
+
+// ========================================
+// Container
+// ========================================
+
+$container-max-width: 1320px;
+
+
+// ========================================
+// Border radius
+// ========================================
+
+$border-radius: 0.375rem;
+$border-radius-sm: 0.25rem;
+$border-radius-lg: 0.5rem;
+$border-radius-pill: 50rem;
+
+
+// ========================================
+// Z-index
+// ========================================
+
+$zindex-dropdown: 1000;
+$zindex-sticky: 1020;
+$zindex-fixed: 1030;
+$zindex-modal: 1050;
+
+
+
+// custom
+$primary: var(--mat-sys-primary);
+$secondary: var(--mat-sys-secondary);
+$accent: var(--mat-sys-secondary);
+$error: var(--mat-sys-error);
+$warning: #ffae1f;
+$success: #00ceb6;
+$white: #ffffff;
+
+$light: var(--mat-sys-surface-bright);
+$light-primary: var(--mat-sys-primary-fixed-dim);
+$light-secondary: var(--mat-sys-secondary-fixed-dim);
+$light-accent: var(--mat-sys-secondary-fixed-dim);
+$light-error: var(--mat-sys-error-fixed-dim);
+$light-warning: #ffae1f26;
+$light-success: #00ceb626;
+$dark: #0a081c;
+
+$text-color: var(--mat-sys-on-background);
+
+$btn-primary: #0d6efd;

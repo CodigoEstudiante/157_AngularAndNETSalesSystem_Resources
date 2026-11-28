@@ -1,0 +1,41 @@
+@use "@angular/material" as mat;
+
+@include mat.table-overrides((background-color: #fff,
+        // header-headline-color: var(--mat-sys-on-background),
+        // row-item-label-text-color: var(--mat-sys-on-background),
+    ));
+
+html {
+    /* ========================================
+   Tabla
+======================================== */
+
+    .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+
+
+    .actions-column {
+        width: 120px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .buttons-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    .edit-button {
+        color: var(--app-color-primary);
+    }
+
+    .delete-button {
+        color: var(--app-color-danger);
+    }
+}

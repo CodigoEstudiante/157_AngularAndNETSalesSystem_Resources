@@ -1,0 +1,51 @@
+<div class="container-fluid min-vh-100">
+    <div class="row min-vh-100 justify-content-center align-items-center">
+        <div class="col-12 col-sm-10 col-md-6 col-lg-4 col-xl-3">
+
+            <mat-card>
+                <mat-card-content class="p-3">
+
+                    <div class="text-center mb-4">
+                        <h2 class="mb-2">Login</h2>
+                        <p class="text-secondary">
+                        </p>
+                    </div>
+
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Email:</label>
+
+                            <mat-form-field appearance="outline" class="w-100">
+                                <!-- Asignar campo [formField] -->
+                                <input matInput type="email" autocomplete="off" placeholder="Enter email" />
+                                <mat-icon matIconSuffix>email</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Password</label>
+
+                            <mat-form-field appearance="outline" class="w-100">
+                                <!-- Agregar el [type] -->
+                                <!-- Asignar campo [formField] -->
+                                <input matInput placeholder="Enter password" />
+                                <!-- Agregar el evento click de hide() -->
+                                <button matIconButton matSuffix type="button">
+                                    <mat-icon>
+                                        <!-- Mostrar los iconos segun la visibilidad -->
+                                    </mat-icon>
+                                </button>
+                            </mat-form-field>
+                        </div>
+                        <!-- Agregar evento (clic) y [disable] -->
+                        <button mat-flat-button color="primary" type="button" class="w-100">
+                            Sign In
+                        </button>
+                    </form>
+
+                </mat-card-content>
+            </mat-card>
+
+        </div>
+    </div>
+</div>

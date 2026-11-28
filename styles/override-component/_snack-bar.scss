@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+@use "../custom/colors" as *;
+@use "../custom/variables" as *;
+
+// @include mat.snack-bar-overrides((button-color: orange,
+//         container-color: red,
+//         supporting-text-color:white));
+
+
+
+html {
+    .alert-danger .mdc-snackbar__surface {
+        background-color: #a5111d !important;
+        color: #ffffff !important;
+
+        .mat-mdc-snack-bar-action {
+            background: #a42d37;
+            color: #ffffff !important;
+        }
+    }
+
+    .alert-success .mdc-snackbar__surface {
+        background-color: #11a565 !important;
+        color: #ffffff !important;
+
+        .mat-mdc-snack-bar-action {
+            background: #54c292;
+            color: #ffffff !important;
+        }
+    }
+
+}

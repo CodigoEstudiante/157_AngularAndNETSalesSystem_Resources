@@ -1,0 +1,70 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+@use "../custom/colors" as *;
+@use "../custom/variables" as *;
+
+@include mat.button-overrides((outlined-container-shape: var(--mat-sys-corner-small),
+        protected-container-shape: var(--mat-sys-corner-small),
+        text-container-shape: var(--mat-sys-corner-small),
+    ));
+
+
+html {
+
+    button {
+        &:disabled {
+            background-color: #cccccc !important;
+            color: #666666 !important;
+            cursor: not-allowed !important;
+            opacity: 0.7 !important;
+        }
+    }
+
+    .btn-primary {
+        background-color: var(--app-color-primary) !important;
+        color: $white !important;
+
+        &:hover {
+            background: var(--app-color-primary-hover) !important;
+        }
+
+
+    }
+
+    .btn-secondary {
+        background-color: var(--app-color-secondary) !important;
+        color: $white !important;
+
+        &:hover {
+            background: var(--app-color-secondary-hover) !important;
+        }
+    }
+
+    .btn-success {
+        background-color: var(--app-color-success) !important;
+        color: $white !important;
+
+        &:hover {
+            background: var(--app-color-success-hover) !important;
+        }
+    }
+
+    .btn-warning {
+        background-color: var(--app-color-warningb) !important;
+        color: #000 !important;
+
+        &:hover {
+            background: var(--app-color-warningb-hover) !important;
+        }
+    }
+
+    .btn-dark {
+        background-color: var(--app-color-dark) !important;
+        color: $white !important;
+
+        &:hover {
+            background: var(--app-color-dark-hover) !important;
+        }
+    }
+
+}

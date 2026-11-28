@@ -1,0 +1,44 @@
+<!-- Modificar titulo aqui -->
+<h2 mat-dialog-title>New User</h2>
+<mat-dialog-content class="form-content">
+    <div class="mb-1">
+        <label class="form-label"> Full Name:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <input matInput autocomplete="off" />
+        </mat-form-field>
+    </div>
+    <div class="mb-1">
+        <label class="form-label">Email:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <input type="email" matInput autocomplete="off" />
+        </mat-form-field>
+    </div>
+    <div class="mb-1">
+        <label class="form-label">Role:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <mat-select>
+                <mat-option value="0" disabled="">Select option</mat-option>
+				<!-- Mostrar los roles debajo -->
+            </mat-select>
+        </mat-form-field>
+    </div>
+    <!-- Agregar condicional aqui -->
+    <div class="mb-1">
+        <label class="form-label">Password:</label>
+        <mat-form-field appearance="outline" class="w-100">
+            <!-- Relacionar campo de formulario -->
+            <input type="password" matInput />
+        </mat-form-field>
+    </div>
+
+
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton mat-dialog-close class="btn-secondary">Cancel</button>
+    <!-- Agregar evento click -->
+	<!-- Agregar disabled si formulario no es valido -->
+    <button matButton class="btn-primary">Save</button>
+</mat-dialog-actions>

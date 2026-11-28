@@ -1,0 +1,14 @@
+@use "@angular/material" as mat;
+
+// @include mat.dialog-overrides((container-color: orange,
+//         subhead-color: red,
+//         container-max-width:'calc(100vw - 32px)'
+//     ));
+
+/* Tamaño básico para los diálogos */
+.basic-dialog {
+    width: 500px;
+    max-width: calc(100vw - 32px) !important;
+    // height: 'auto' !important;
+    // max-height: 'calc(100dvh - 32px)' !important;
+}

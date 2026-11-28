@@ -1,0 +1,144 @@
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1>Reports</h1>
+        </div>
+    </div>
+
+    <mat-card>
+        <mat-card-content>
+            <div class="row">
+                <div class="col-12">
+                    <!-- Agregar [(selectedIndex)] selectedTabIndex -->
+                    <mat-tab-group animationDuration="200ms">
+
+                        <!-- Tab 1: Selección del reporte -->
+						<!-- Agregar disabled -->
+                        <mat-tab label="Select the report type">
+                            <div class="p-3 p-md-4">
+                                <h2 class="mb-4">Select the report type</h2>
+
+                                  <!-- Agregar [formField] reportTypeSelected -->
+                                <mat-radio-group class="d-flex flex-column gap-3">
+                                    <mat-radio-button value="sales">
+                                        <mat-icon>sell</mat-icon>
+                                        <span class="d-block fw-medium">Sales</span>
+                                        <span class="d-block text-secondary">
+                                            View sales by date and payment method.
+                                        </span>
+                                    </mat-radio-button>
+
+
+                                    <mat-radio-button value="products">
+                                        <mat-icon>inventory_2</mat-icon>
+                                        <span class="d-block fw-medium">Product</span>
+                                        <span class="d-block text-secondary">
+                                            Export products by category
+                                        </span>
+                                    </mat-radio-button>
+                                </mat-radio-group>
+
+                                <div class="d-flex justify-content-end mt-4">
+                                    <!-- Agregar [disabled]reportTypeSelected y (click)selectedTabIndex -->
+                                    <button matButton class="btn-primary" type="button">
+                                        Go to filters
+                                        <mat-icon>arrow_forward</mat-icon>
+                                    </button>
+                                </div>
+                            </div>
+                        </mat-tab>
+
+                        <!-- Tab 2: Filtros y exportación -->
+                        <!-- Agregar disabled -->
+                        <mat-tab label="Filters and export">
+                            <div class="p-3 p-md-4">
+
+                                <!-- Actualizar condicional reportTypeSelected() -->
+                                @if ('sales' === 'sales') {
+                                <h2 class="mb-4">Sales report</h2>
+                                <div class="row">
+                                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                                        <label class="form-label">Start date</label>
+                                        <mat-form-field appearance="outline" class="w-100">
+                                            <!-- Asignar campo [formField] -->
+                                            <input matInput [matDatepicker]="startPicker" />
+                                            <mat-datepicker-toggle matIconSuffix [for]="startPicker" />
+                                            <mat-datepicker #startPicker />
+                                        </mat-form-field>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                                        <label class="form-label">End date</label>
+                                        <mat-form-field appearance="outline" class="w-100">
+                                            <!-- Asignar campo [formField] -->
+                                            <input matInput [matDatepicker]="endPicker" />
+                                            <mat-datepicker-toggle matIconSuffix [for]="endPicker" />
+                                            <mat-datepicker #endPicker />
+                                        </mat-form-field>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                                        <label class="form-label">Payment method</label>
+                                        <mat-form-field appearance="outline" class="w-100">
+                                            <!-- Asignar campo [formField] -->
+                                            <mat-select>
+                                                <mat-option value="" disabled>Select option</mat-option>
+                                                <mat-option value="All">All</mat-option>
+                                                <mat-option value="Cash">Cash</mat-option>
+                                                <mat-option value="Card">Card</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                }
+                                <!-- Actualizar condicional reportTypeSelected() -->
+                                @if ('products' === 'products') {
+                                <h2 class="mb-4">Product report</h2>
+                                <div class="row">
+                                    <div class="col-12 col-md-6 col-lg-3 mb-3">
+                                        <label class="form-label">Category</label>
+                                        <mat-form-field appearance="outline" class="w-100">
+                                            <!-- Asignar campo [formField] -->
+                                            <mat-select>
+                                                <mat-option [value]="-1" disabled>
+                                                    Select option
+                                                </mat-option>
+                                                <mat-option [value]="0">
+                                                    All categories
+                                                </mat-option>
+                                                <!-- Mostrar categorias @for -->
+                                                <mat-option [value]="">
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+
+                                </div>
+                                }
+								<!-- Agregar condicional -->
+                                <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+
+                                <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
+                                    <!-- Agregar evento (click) y disabled -->
+                                    <button matButton type="button" class="btn-success">
+                                        <mat-icon>download</mat-icon>
+                                        Export to Excel
+                                    </button>
+                                    <!-- Agregar evento (click)selectedTabIndex -->
+                                    <button matButton type="button" class="btn-secondary">
+                                        <mat-icon>arrow_back</mat-icon>
+                                        change report
+                                    </button>
+
+
+                                </div>
+                            </div>
+                        </mat-tab>
+                    </mat-tab-group>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+
+</div>

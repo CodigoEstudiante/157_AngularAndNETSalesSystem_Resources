@@ -1,0 +1,147 @@
+<div class="container-fluid">
+
+    <!-- Page title -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>Sales History</h2>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <mat-card>
+                <mat-card-content>
+                    <div class="row align-items-end">
+
+                        <div class="col-12 col-md-6 col-lg-3 mb-3">
+                            <label class="form-label">
+                                Start Date
+                            </label>
+
+                            <mat-form-field appearance="outline" class="w-100 hide-hint">
+                                <!-- Asignar campo -->
+                                <input matInput [matDatepicker]="startPicker" />
+                                <mat-datepicker-toggle matIconSuffix [for]="startPicker" />
+                                <mat-datepicker #startPicker />
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3 mb-3">
+                            <label class="form-label">
+                                End Date
+                            </label>
+
+                            <mat-form-field appearance="outline" class="w-100 hide-hint">
+                                <!-- Asignar campo -->
+                                <input matInput [matDatepicker]="endPicker" />
+                                <mat-datepicker-toggle matIconSuffix [for]="endPicker" />
+                                <mat-datepicker #endPicker />
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3 mb-3">
+                            <label class="form-label">
+                                Payment Method
+                            </label>
+                            <mat-form-field appearance="outline" class="w-100 hide-hint">
+                                <!-- Asignar campo -->
+                                <mat-select>
+                                    <mat-option value="All">All</mat-option>
+                                    <mat-option value="Cash">Cash</mat-option>
+                                    <mat-option value="Card">Card</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-3 mb-3">
+                            <!-- Agregar evento click y [disabled]-->
+                            <button matButton type="button" class="w-100 btn-primary">
+                                <mat-icon>search</mat-icon>
+                                Search
+                            </button>
+                        </div>
+
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+
+    <!-- Sales results -->
+    <div class="row">
+        <div class="col-12">
+            <mat-card>
+
+                <mat-card-header>
+                    <mat-card-title>Sales</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+                    <div class="table-scroll">
+                        <!-- Agregar atributo  mat-table y [dataSource] -->
+                        <table>
+
+                          <ng-container matColumnDef="documentNumber">
+                                <th mat-header-cell *matHeaderCellDef>Sale Number</th>
+                                <td mat-cell *matCellDef="let sale">
+                                    <!-- Mostrar propiedad -->
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="date">
+                                <th mat-header-cell *matHeaderCellDef>Date</th>
+                                <td mat-cell *matCellDef="let sale">
+                                    <!-- Mostrar propiedad -->
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="createdBy">
+                                <th mat-header-cell *matHeaderCellDef>Created By</th>
+                                <td mat-cell *matCellDef="let sale">
+                                    <!-- Mostrar propiedad -->
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="paymentMethod">
+                                <th mat-header-cell *matHeaderCellDef>Payment Method</th>
+                                <td mat-cell *matCellDef="let sale">
+                                    <!-- Mostrar propiedad -->
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="totalAmount">
+                                <th mat-header-cell *matHeaderCellDef>Total</th>
+                                <td mat-cell *matCellDef="let sale">
+                                    <!-- Mostrar propiedad -->
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="actions">
+                                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                <td mat-cell *matCellDef="let sale">
+                                    <!-- Agregar evento click -->
+                                    <button matIconButton type="button">
+                                        <mat-icon>visibility</mat-icon>
+                                    </button>
+                                </td>
+                            </ng-container>
+                            <!-- Agregar displayedColumns -->
+                            <tr mat-header-row *matHeaderRowDef=""></tr>
+                            <!-- Agregar displayedColumns -->
+                            <tr mat-row *matRowDef="let row; columns: "></tr>
+
+                        </table>
+                    </div>
+                    <!-- Agregar condicional -->
+                    @if (0 === 0) {
+                    <p class="empty-message">
+                        No sales found for the selected filters.
+                    </p>
+                    }
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,105 @@
+<div class="container-fluid">
+
+    <!-- Encabezado -->
+    <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+        <h2>Products</h2>
+        <!-- Agregar evento click -->
+        <button matButton type="button" class="btn-primary">
+            <mat-icon>add</mat-icon>
+            <span>Add Product</span>
+        </button>
+    </div>
+
+    <!-- Tabla -->
+    <mat-card>
+        <mat-card-content>
+            <mat-form-field appearance="outline" class="w-100 mb-1">
+                <mat-label>Search</mat-label>
+                <mat-icon matPrefix>search</mat-icon>
+                <!-- Agregar el applyFilter -->
+                <input matInput #searchInput />
+
+                @if (searchInput.value) {
+                <!-- Agregar evento click -->
+                <button matIconButton matSuffix type="button">
+                    <mat-icon>close</mat-icon>
+                </button>
+                }
+            </mat-form-field>
+
+            <div class="table-scroll">
+                <!-- Agregar origen de datos propiedad mat-table y [dataSource]-->
+                <table>
+
+                    <ng-container matColumnDef="image">
+                        <th mat-header-cell *matHeaderCellDef>Image</th>
+                        <td mat-cell *matCellDef="let row">
+                            <!-- Mostrar url image -->
+                            <img src="" class="product-image" />
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="code">
+                        <th mat-header-cell *matHeaderCellDef> Code </th>
+                        <!-- Mostrar propiedad -->
+                        <td mat-cell *matCellDef="let row"></td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef> Name</th>
+                        <!-- Mostrar propiedad -->
+                        <td mat-cell *matCellDef="let row"></td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="category">
+                        <th mat-header-cell *matHeaderCellDef> Category</th>
+                        <!-- Mostrar propiedad -->
+                        <td mat-cell *matCellDef="let row"></td>
+                    </ng-container>
+                    <ng-container matColumnDef="stock">
+                        <th mat-header-cell *matHeaderCellDef> Stock</th>
+                        <!-- Mostrar propiedad -->
+                        <td mat-cell *matCellDef="let row"></td>
+                    </ng-container>
+                    <ng-container matColumnDef="price">
+                        <th mat-header-cell *matHeaderCellDef> Price</th>
+                        <!-- Mostrar propiedad -->
+                        <td mat-cell *matCellDef="let row"></td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef class="actions-column">
+                            Actions
+                        </th>
+
+                        <td mat-cell *matCellDef="let row" class="actions-column">
+                            <div class="buttons-actions">
+                                <!-- Agregar evento click -->
+                                <button matIconButton type="button" class="edit-button">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                                <!-- Agregar evento click -->
+                                <button matIconButton type="button" class="delete-button">
+                                    <mat-icon>delete_outline</mat-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </ng-container>
+                    <!--agregar displayedColumns -->
+                    <tr mat-header-row *matHeaderRowDef=""></tr>
+                    <!--agregar displayedColumns -->
+                    <tr mat-row *matRowDef="let row; columns: "></tr>
+
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="4">No data matching the filter "{{searchInput.value}}"</td>
+                    </tr>
+
+                </table>
+            </div>
+
+            <!-- Paginación -->
+            <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 25]"></mat-paginator>
+
+        </mat-card-content>
+    </mat-card>
+</div>

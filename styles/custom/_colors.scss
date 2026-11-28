@@ -1,0 +1,63 @@
+:root {
+    // ========================================
+    // Brand
+    // ========================================
+
+    --app-color-primary: #3f75d5;
+    --app-color-primary-hover: #315fb5;
+
+    --app-color-secondary: #6c757d;
+    --app-color-secondary-hover: #5c636a;
+
+    --app-color-success: #198754;
+    --app-color-success-hover: #157347;
+
+    --app-color-dark: #212529;
+    --app-color-dark-hover: #424649;
+
+    --app-color-warningb: #ffc107;
+    --app-color-warningb-hover: #ffca2c;
+
+    // ========================================
+    // Navigation
+    // ========================================
+
+    --app-navbar-bg: #263747;
+    --app-navbar-text: #ffffff;
+    --app-navbar-hover: #354a5e;
+    --app-navbar-active: #3f75d5;
+
+    --app-mobile-menu-bg: #17232e;
+    --app-mobile-menu-text: #ffffff;
+
+    // ========================================
+    // Backgrounds
+    // ========================================
+
+    --app-bg: #f4f6f9;
+    --app-surface: #ffffff;
+    --app-overlay: rgb(10 20 30 / 55%);
+
+    // ========================================
+    // Text
+    // ========================================
+
+    --app-text: #263238;
+    --app-text-secondary: #64748b;
+    --app-text-white: #fff;
+
+    // ========================================
+    // Borders and shadows
+    // ========================================
+
+    --app-border: #dce3ea;
+    --app-shadow: 0 4px 16px rgb(15 23 42 / 10%);
+
+    // ========================================
+    // Status colors
+    // ========================================
+
+    --app-color-success: #218653;
+    --app-color-warning: #b7791f;
+    --app-color-danger: #c0392b;
+}

@@ -1,0 +1,98 @@
+<div class="container-fluid">
+    <!-- Título -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>Dashboard</h2>
+        </div>
+    </div>
+
+    <!-- Tarjetas de resumen -->
+    <div class="row mb-4">
+        <div class="col-12 col-md-6 col-xl-4 mb-3">
+            <mat-card class="w-100">
+                <mat-card-content>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="summary-icon sales-icon">
+                            <mat-icon>shopping_cart</mat-icon>
+                        </div>
+
+                        <div>
+                            <p class="summary-label">Total sales</p>
+                            <!-- Mostrar totalSales -->
+                            <h2 class="summary-value"></h2>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-4 mb-3">
+            <mat-card class="w-100">
+                <mat-card-content>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="summary-icon revenue-icon">
+                            <mat-icon>account_balance_wallet</mat-icon>
+                        </div>
+
+                        <div>
+                            <p class="summary-label">Sales revenue</p>
+                            <!-- Mostrar totalRevenue | currency -->
+                            <h2 class="summary-value">
+
+                            </h2>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-4 mb-3">
+            <mat-card class="w-100">
+                <mat-card-content>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="summary-icon products-icon">
+                            <mat-icon>inventory_2</mat-icon>
+                        </div>
+
+                        <div>
+                            <p class="summary-label">Total products</p>
+                            <!-- Mostrar totalProducts -->
+                            <h2 class="summary-value"></h2>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="row">
+        <div class="col-12 col-xl-7 mb-4">
+            <mat-card class="w-100">
+                <mat-card-header>
+                   <mat-card-title>Sales - last 7 days</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+                    <div class="chart-container">
+                        <canvas #salesCanvas></canvas>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <div class="col-12 col-xl-5 mb-4">
+            <mat-card class="w-100">
+                <mat-card-header>
+                    <mat-card-title>Best-selling products - last 7 days</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+                    <div class="chart-container">
+                        <canvas #productsCanvas></canvas>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
